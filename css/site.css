@@ -215,6 +215,29 @@ html:not(.js) .s-stage__arrows { display: none; }
 .s-extra__body b.t-muted { color: var(--c-muted); font-weight: 500; }
 @media (max-width: 1000px) { .s-extras { grid-template-columns: repeat(2, 1fr); } }
 
+/* Напитки: прайс в две колонки с точечной линией до цены */
+.s-drinks__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--space-8); }
+.s-drinks__list li { display: flex; align-items: baseline; gap: var(--space-3); padding: var(--space-3) 0; border-bottom: 1px solid var(--c-line); }
+.s-drinks__list span { font-weight: 700; }
+.s-drinks__list small { margin-left: 6px; color: var(--c-muted); font-weight: 500; font-size: var(--fs-caption); }
+.s-drinks__list i { flex: 1; min-width: var(--space-4); border-bottom: 1px dotted var(--c-line-strong, var(--c-line)); transform: translateY(-4px); }
+.s-drinks__list b { color: var(--c-brand); white-space: nowrap; font-family: var(--font-condensed); font-weight: 600; font-size: var(--fs-body-l); }
+@media (max-width: 760px) { .s-drinks__list { grid-template-columns: 1fr; } }
+
+/* Отзывы: один крупный + сетка коротких */
+.s-reviews { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-4); }
+.s-review { margin: 0; display: grid; align-content: space-between; gap: var(--space-5); padding: var(--space-5); border-radius: var(--r-lg); background: var(--c-surface); border: 1px solid var(--c-line); }
+.s-review p { margin: 0; font-size: var(--fs-body-l); line-height: 1.45; }
+.s-review--big { grid-column: 1 / -1; padding: var(--space-7); background: none; border: 0; border-top: 1px solid var(--c-line); border-radius: 0; }
+.s-review--big p { font-family: var(--font-condensed); font-weight: 600; text-transform: uppercase; font-size: clamp(28px, 3.6vw, 52px); line-height: 1.05; max-width: 30ch; }
+.s-review footer { display: flex; align-items: center; gap: var(--space-3); }
+.s-review footer > span:last-child { display: grid; gap: 2px; }
+.s-review small { color: var(--c-muted); font-size: var(--fs-caption); }
+.s-ava { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--c-brand); color: var(--c-brand-ink); font-weight: 800; }
+.s-reviews__all { margin-top: var(--space-6); }
+@media (max-width: 1000px) { .s-reviews { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .s-reviews { grid-template-columns: 1fr; } .s-review--big { padding: var(--space-5) 0; } }
+
 /* ==========================================================================
    Панели: заказ и зал
    ========================================================================== */

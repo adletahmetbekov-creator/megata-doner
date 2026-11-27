@@ -7,6 +7,7 @@
      5. Сумма в сборщике заказа «докручивается» до нового числа.
      6. Зал: фото медленно отъезжает (зум) пока панель проходит экран.
      7. Фасад: открывается из узкой щели по центру.
+     8. Главный отзыв: слова «загораются» по одному, пока его прокручивают.
    Плюс плавная прокрутка Lenis. Без GSAP (нет интернета) или при reduced-motion —
    ничего не прячется, сайт работает на site.js. */
 (function () {
@@ -34,7 +35,7 @@
     console.warn('[motion] отключено:', err);
     ScrollTrigger.getAll().forEach(function (t) { t.kill(); });
     gsap.globalTimeline.clear();
-    gsap.set($$('.s-char, .s-slide, .s-stage, .s-row, .s-row::after, .s-extra, [data-banner-img], [data-facade]'), { clearProps: 'all' });
+    gsap.set($$('.s-char, .s-word, .s-slide, .s-stage, .s-row, .s-row::after, .s-extra, [data-banner-img], [data-facade]'), { clearProps: 'all' });
     if (lenis) lenis.destroy();
     root.classList.remove('motion-ok');
   }
@@ -48,6 +49,7 @@
     counter();
     banner();
     facade();
+    quote();
     if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(function () { ScrollTrigger.refresh(); });
     window.addEventListener('load', function () { ScrollTrigger.refresh(); });
   }
@@ -166,6 +168,27 @@
     gsap.fromTo(box, { clipPath: 'inset(0% 48% 0% 48% round 28px)' }, {
       clipPath: 'inset(0% 0% 0% 0% round 28px)', duration: 1.5, ease: 'expo.inOut', clearProps: 'clipPath',
       scrollTrigger: ST(box, { start: 'top 80%' })
+    });
+  }
+
+  /* ---------- 8. Главный отзыв: слова загораются при прокрутке ---------- */
+  function quote() {
+    var p = $('[data-quote] p');
+    if (!p) return;
+    var text = p.textContent.trim();
+    p.setAttribute('aria-label', text);
+    p.textContent = '';
+    text.split(/\s+/).forEach(function (w, i) {
+      if (i) p.appendChild(doc.createTextNode(' '));
+      var s = doc.createElement('span');
+      s.className = 's-word';
+      s.setAttribute('aria-hidden', 'true');
+      s.textContent = w;
+      p.appendChild(s);
+    });
+    gsap.fromTo($$('.s-word', p), { opacity: 0.18 }, {
+      opacity: 1, ease: 'none', stagger: 0.1,
+      scrollTrigger: { trigger: p, start: 'top 85%', end: 'bottom 45%', scrub: true }
     });
   }
 })();
